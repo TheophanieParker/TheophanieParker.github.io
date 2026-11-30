@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nothing to Keep — Théophanie Parker</title>
+<title>Nothing to Keep ✦ Théophanie Parker</title>
 
 <style>
 :root {
@@ -302,7 +302,7 @@ function frame(i, content = '') {
     <div class="screen">
       <div class="topline">
         <span class="eyebrow">
-          ${String(i + 1).padStart(2, '0')} / 08 — ${works[i]}
+          ${String(i + 1).padStart(2, '0')} / 08 ✦ ${works[i]}
         </span>
         <button class="back" id="return">
           Return to exhibition
@@ -335,7 +335,7 @@ function showOnce(i, html, ms) {
 function work(i) {
   switch (i) {
 
-    // 01 — REMEMBER THIS
+    // 01 ✦ REMEMBER THIS
     case 0:
       showOnce(
         i,
@@ -344,7 +344,7 @@ function work(i) {
       );
       break;
 
-    // 02 — ONE QUESTION
+    // 02 ✦ ONE QUESTION
     case 1:
       showOnce(
         i,
@@ -353,7 +353,7 @@ function work(i) {
       );
       break;
 
-    // 03 — YOU WERE HERE
+    // 03 ✦ YOU WERE HERE
     case 2: {
       if (seen(i)) {
         frame(i, '<p class="smallnote">The moment has passed.</p>');
@@ -377,7 +377,7 @@ function work(i) {
       break;
     }
 
-    // 04 — DO NOT REFRESH
+    // 04 ✦ DO NOT REFRESH
     case 3:
       showOnce(
         i,
@@ -386,7 +386,7 @@ function work(i) {
       );
       break;
 
-    // 05 — THE LAST WORD
+    // 05 ✦ THE LAST WORD
     case 4: {
       if (seen(i)) {
         frame(i, '<p class="smallnote">The sentence has passed.</p>');
@@ -421,7 +421,7 @@ function work(i) {
       break;
     }
 
-    // 06 — AFTERIMAGE
+    // 06 ✦ AFTERIMAGE
     case 5: {
       if (seen(i)) {
         frame(
@@ -466,7 +466,7 @@ function work(i) {
       break;
     }
 
-    // 07 — UNSENT
+    // 07 ✦ UNSENT
     case 6: {
       frame(i, `
         <textarea
@@ -492,7 +492,7 @@ function work(i) {
       break;
     }
 
-    // 08 — NO SECOND LOOK
+    // 08 ✦ NO SECOND LOOK
     case 7: {
       if (seen(i)) {
         frame(
