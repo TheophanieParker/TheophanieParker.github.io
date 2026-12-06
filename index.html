@@ -413,61 +413,25 @@ function work(i) {
 
     // 04 ✦ DO NOT REFRESH
     case 3:
-      showOnce(
-        i,
-        '<div class="statement">nothing is stopping you.</div>',
-        12000
-      );
+      frame(i, '');
       break;
 
     // 05 ✦ THE LAST WORD
-    case 4: {
-      if (seen(i)) {
-        frame(i, '<p class="smallnote">ttyl</p>');
-        break;
-      }
-
-      mark(i);
-
-      frame(
+    case 4:
+      showOnce(
         i,
-        '<div class="statement" id="words" aria-live="polite"></div>'
+        '<div class="statement">ttyl</div>',
+        5000
       );
-
-      const words = [
-        'Some', 'things', 'are', 'only',
-        'ours', 'for', 'a', 'moment.'
-      ];
-
-      words.forEach((word, n) => {
-        later(() => {
-          if (el('words')) {
-            el('words').textContent =
-              words.slice(0, n + 1).join(' ');
-          }
-        }, n * 650);
-      });
-
-      later(() => {
-        if (el('content')) el('content').innerHTML = '';
-      }, words.length * 650 + 1600);
-
       break;
-    }
 
     // 06 ✦ AFTERIMAGE
     case 5: {
-      if (seen(i)) {
-        frame(
-          i,
-          '<p class="smallnote">The colour is no longer available.</p>'
-        );
-        break;
-      }
-
-      mark(i);
-
-      frame(i, '<div class="statement aftercolor">ALMOST</div>');
+      frame(i, `
+        <div style="width:180px; height:180px;
+                    background:#bc3b2d; margin:auto;">
+        </div>
+      `);
 
       later(() => {
         el('content').innerHTML = `
@@ -476,10 +440,10 @@ function work(i) {
           </div>
 
           <div class="choices">
-            <button data-color="Red">Red</button>
-            <button data-color="Blue">Blue</button>
-            <button data-color="Green">Green</button>
-            <button data-color="Yellow">Yellow</button>
+            <button data-color="Red">red</button>
+            <button data-color="Blue">blue</button>
+            <button data-color="Green">green</button>
+            <button data-color="Yellow">yellow</button>
           </div>
 
           <div class="response" id="response"></div>
@@ -491,8 +455,7 @@ function work(i) {
               x.disabled = true;
             });
 
-            el('response').textContent =
-              'are you sure?';
+            el('response').textContent = 'are you sure?';
           };
         });
       }, 3000);
@@ -500,26 +463,49 @@ function work(i) {
       break;
     }
 
-        // 07 ✦ UNSENT
+    // 07 ✦ UNSENT
     case 6: {
       frame(i, `
-        <div class="statement">
-          what do you wish you could have said to them at the time?
+        <div style="width:min(600px, 75vw); margin:0 auto;">
+
+          <div class="statement"
+               style="font-size:clamp(20px, 2.2vw, 32px);
+                      line-height:1.4;
+                      letter-spacing:-.02em;
+                      margin-bottom:40px;
+                      text-align:center;">
+            what do you wish you could have said to them at the time?
+          </div>
+
+          <textarea
+            id="unsent"
+            aria-label="Write your message"
+            style="width:100%;
+                   height:170px;
+                   margin:0 auto;
+                   padding:15px;
+                   font-size:18px;
+                   background:transparent;
+                   border:1px solid #bbb;
+                   resize:none;"
+          ></textarea>
+
+          <button class="action" id="send"
+                  style="margin-top:24px;">
+            send
+          </button>
+
         </div>
-
-        <textarea
-          id="unsent"
-          aria-label="Write your message"
-        ></textarea>
-
-        <button class="action" id="send">send</button>
       `);
 
       el('send').onclick = () => {
         el('unsent').value = '';
 
         el('content').innerHTML = `
-          <div class="statement">message sent</div>
+          <div class="statement"
+               style="font-size:28px;">
+            message sent
+          </div>
         `;
       };
 
