@@ -382,7 +382,7 @@ function work(i) {
     case 1:
       showOnce(
         i,
-        '<div class="statement">Who remembers a version of you that no longer exists?</div>',
+        '<div class="statement">who remembers a version of you that no longer exists?</div>',
         7000
       );
       break;
@@ -415,7 +415,7 @@ function work(i) {
     case 3:
       showOnce(
         i,
-        '<div class="statement">This moment will not be repeated.</div>',
+        '<div class="statement">nothing is stopping you.</div>',
         12000
       );
       break;
@@ -423,7 +423,7 @@ function work(i) {
     // 05 ✦ THE LAST WORD
     case 4: {
       if (seen(i)) {
-        frame(i, '<p class="smallnote">The sentence has passed.</p>');
+        frame(i, '<p class="smallnote">ttyl</p>');
         break;
       }
 
@@ -472,7 +472,7 @@ function work(i) {
       later(() => {
         el('content').innerHTML = `
           <div class="statement">
-            What colour do you remember?
+            what colour do you remember?
           </div>
 
           <div class="choices">
@@ -492,7 +492,7 @@ function work(i) {
             });
 
             el('response').textContent =
-              'Your answer was not recorded.';
+              'are you sure?';
           };
         });
       }, 3000);
@@ -500,27 +500,27 @@ function work(i) {
       break;
     }
 
-    // 07 ✦ UNSENT
+        // 07 ✦ UNSENT
     case 6: {
       frame(i, `
+        <div class="statement">
+          what do you wish you could have said to them at the time?
+        </div>
+
         <textarea
           id="unsent"
-          aria-label="Write something"
-          placeholder="Write something here."
+          aria-label="Write your message"
         ></textarea>
 
-        <button class="action" id="erase">Erase</button>
-
-        <div class="response" id="response"></div>
+        <button class="action" id="send">send</button>
       `);
 
-      el('erase').onclick = () => {
+      el('send').onclick = () => {
         el('unsent').value = '';
-        el('unsent').remove();
-        el('erase').remove();
 
-        el('response').textContent =
-          'Nothing was sent or saved.';
+        el('content').innerHTML = `
+          <div class="statement">message sent</div>
+        `;
       };
 
       break;
