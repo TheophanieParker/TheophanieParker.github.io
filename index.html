@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -182,6 +181,41 @@ textarea:focus { border-bottom-color: #111; }
   max-width: 620px;
   line-height: 1.8;
   font-size: 17px;
+}
+
+
+/* About page portrait layout */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  column-gap: clamp(32px, 6vw, 100px);
+  align-items: end;
+  margin-right: calc(-1 * clamp(0px, 5.5vw, 90px));
+}
+
+.about-copy { min-width: 0; }
+.about-copy .about > p:last-child { margin-bottom: 0; }
+
+.about-portrait {
+  display: block;
+  width: 100%;
+  max-width: 435px;
+  height: auto;
+  justify-self: end;
+  margin-bottom: 3px;
+}
+
+@media (max-width: 900px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+    margin-right: 0;
+  }
+  .about-portrait {
+    justify-self: start;
+    margin-bottom: 0;
+  }
+  .about-copy .title { font-size: clamp(48px, 10vw, 90px); }
 }
 
 .aftercolor { color: #bc3b2d; }
@@ -531,39 +565,43 @@ function work(i) {
 
 function about() {
   app.innerHTML = `
-    <div class="eyebrow">About</div>
+    <div class="about-layout">
+      <div class="about-copy">
+        <div class="eyebrow">About</div>
+        <h1 class="title">Théophanie<br>Parker</h1>
 
-    <h1 class="title">Théophanie<br>Parker</h1>
-
-    <div class="about">
-      <p>
-        Théophanie Parker is a visual artist working across
-        documentary photography, film, textiles and digital media.
-        Her practice explores human experience, social relationships,
-        identity, memory and the systems through which meaning
-        is created and communicated.
-      </p>
-
-      <p>
-        Her work draws on documentary methods, cultural research,
-        visual storytelling, cryptography, steganography and
-        computational processes, combining traditional artistic
-        media with contemporary technologies.
-      </p>
-
+        <div class="about">
+          <p>
+            Théophanie Parker is a visual artist working across
+            documentary photography, film, textiles and digital media.
+            Her practice explores human experience, social relationships,
+            identity, memory and the systems through which meaning
+            is created and communicated.
           </p>
 
-    <p>
-      <a href="mailto:studio@theophanieparker.com">
-        studio@theophanieparker.com
-      </a>
-    </p>
+          <p>
+            Her work draws on documentary methods, cultural research,
+            visual storytelling, cryptography, steganography and
+            computational processes, combining traditional artistic
+            media with contemporary technologies.
+          </p>
 
-    <p>
-      <button class="back" id="return">
-        Return to exhibition
-      </button>
-    </p>
+          <p>
+            <a href="mailto:studio@theophanieparker.com">
+              studio@theophanieparker.com
+            </a>
+          </p>
+
+          <p>
+            <button class="back" id="return">Return to exhibition</button>
+          </p>
+        </div>
+      </div>
+
+      <img class="about-portrait"
+           src="theophanie_parker-portrait.png"
+           alt="Théophanie Parker self-portrait"
+           width="1728" height="2304">
     </div>
   `;
 
@@ -598,4 +636,3 @@ render();
 
 </body>
 </html>
-
